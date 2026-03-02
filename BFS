@@ -1,0 +1,61 @@
+Program:
+import java.util.LinkedList;
+import java.util.Queue;
+public class BfsDemo {
+    private int vertices;
+    private LinkedList<Integer>[] adjList;
+    @SuppressWarnings("unchecked")
+    public BfsDemo(int vertices)
+    {
+        this.vertices=vertices;
+        adjList=new LinkedList[vertices];
+        for(int i=0;i<vertices;i++)
+        {
+            adjList[i]=new LinkedList<>();
+        }
+    }
+    //Add an undirected edge
+    public void addEdge(int source, int destination)
+        {
+            adjList[source].add(destination);
+            adjList[destination].add(source);
+        }
+        //BFS Method
+        public void bfs(int startNode)
+        {
+            boolean[] visited = new boolean[vertices];
+            Queue<Integer> queue = new LinkedList<>();
+            visited[startNode] = true;
+            queue.add(startNode);
+            System.out.print("BFS Traversal:");
+            while(!queue.isEmpty())
+            {
+                int current = queue.poll();
+                System.out.print(current + "");
+                for(int neighbor : adjList[current])
+                {
+                    if(!visited[neighbor])
+                    {
+                        visited[neighbor]=true;
+                        queue.add(neighbor);
+                    }
+                }
+
+            }
+        }
+
+    
+    public static void main(String[] args)
+    {
+        BfsDemo graph = new BfsDemo(5);
+        graph.addEdge(0, 1);
+        graph.addEdge(0, 4);
+        graph.addEdge(1, 2);
+        graph.addEdge(2, 3);
+        graph.bfs(0);
+    }
+}
+
+
+Output:
+BFS Traversal:01423
